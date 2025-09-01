@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Mục Điện Thoại - TechMobile</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+     <link rel="stylesheet" href="css/Hearder.css">
+     <link rel="stylesheet" href="css/Footer.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .product-section {
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .card img {
+            height: 220px;
+            object-fit: contain;
+            padding: 10px;
+            background-color: #fff;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: black;
+            transition: transform .2s;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+
+        .card-text {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .card:hover {
+            color: deepskyblue;
+            transform: scale(1.05);
+        }
+
+        .hidden-product {
+            display: none;
+        }
+
+        .btn-toggle {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!--Header-->
+     <nav id="menu" class="navbar navbar-expand">
+        <div class="container-fluid">
+            <div id="logo">TechMobile</div>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active ms-5" aria-current="true" href="HomePage-Nguyễn Hoàng Thành.html">TRANG CHỦ</a></li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">SẢN PHẨM</a>
+                        <ul class="dropdown-menu ">
+                            <li><a class="dropdown-item" href="giao diện-Nguyễn Quốc An.html">OPPO</a></li>
+                            <li><a class="dropdown-item" href="giao diện-Nguyễn Quốc An.html">Apple</a></li>
+                            <li><a class="dropdown-item" href="giao diện-Nguyễn Quốc An.html">Xiaomi</a></li>
+                            <li><a class="dropdown-item" href="giao diện-Nguyễn Quốc An.html">Samsung</a></li>
+                            <li><a class="dropdown-item" href="giao diện-Nguyễn Quốc An.html">Tất cả sản phẩm</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Khuyến mãi</a></li>
+                            <li><a class="dropdown-item" href="#">Nổi bật</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">GIỚI THIỆU</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="gioithieu-Nguyễn Đức Chính.html">Về TechMobile</a></li>
+                            <li><a class="dropdown-item" href="gioithieu-Nguyễn Đức Chính.html">Chính sách & bảo hành</a></li>
+                            <li><a class="dropdown-item" href="gioithieu-Nguyễn Đức Chính.html">Hỗ trợ khách hàng</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                <input id="timKiem" class="ms-auto rounded ps-2" placeholder="Tìm kiếm...">
+                <button class="btn btn-dark fa fa-search ms-1" type="submit" onclick="thongBao()"></button>
+                <button class="btn btn-dark fa fa-shopping-cart ms-3" onclick="ToiGioHang()"></button>
+            </div>
+    </nav>
+</br>
+
+    <section class="product-section">
+        <h2 class="mb-4">Danh mục Điện thoại</h2>
+        <p class="mb-4">Khám phá các dòng điện thoại mới nhất và chương trình khuyến mãi hấp dẫn từ TechMobile.</p>
+
+        <!--Lọc các hãng-->
+        <div class="mb-4">
+            <select class="form-select w-auto mx-auto" id="brandFilter">
+                <option value="all">Tất cả các hãng</option>
+                <option value="iPhone">iPhone</option>
+                <option value="Samsung">Samsung</option>
+                <option value="Xiaomi">Xiaomi</option>
+                <option value="Oppo">Oppo</option>
+                <option value="Sony">Sony</option>
+                <option value="Realme">Realme</option>
+                <option value="Google">Google</option>
+                <option value="others">Các hãng khác</option>
+            </select>
+        </div>
+
+        <div class="container">
+            <div class="row g-4 justify-content-center" id="product-list"></div>
+            <button class="btn btn-primary btn-toggle" id="showMoreBtn">Xem thêm</button>
+            <button class="btn btn-secondary btn-toggle" id="hideMoreBtn" style="display: none;">Ẩn bớt</button>
+        </div>
+    </section>
+
+    <!--Footer-->
+     <div id="footer" class="mt-3">
+        <div class="row">
+            <div id="lien-he" class="col-md-4">
+                <h3>Liên hệ:</h3>
+                <p>- Địa chỉ: 140 Đ. Lê Trọng Tấn, Tây Thạnh, Tân Phú, Hồ Chí Minh</p>
+                <p>- Điện thoại: 0849.000.000</p>
+                <p>- Email: nhoan******@gmail.com</p>
+            </div>
+            <div id="cs-dv" class="col-md-4 ms-4">
+                <h3>Chính sách & dịch vụ</h3>
+                <a href="#" class="text-light">- Chính sách bảo hành</a><br>
+                <a href="#" class="text-light">- Đổi trả & hoàn tiền</a><br>
+                <a href="#" class="text-light">- Lịch sử mua hàng</a>
+            </div>
+            <div id="mxh" class="col-md-3">
+                <h3>Mạng xã hội</h3>
+                <p>- Theo dõi mạng xã hội của chúng tôi để có được thông tin mới nhất về các sản phẩm.</p>
+                <a class="me-4" href="#"><i class="fab fa-facebook-f" style="font-size: 30px;"></i></a>
+                <a class="me-4" href="#"><i class="fa-brands fa-instagram" style="font-size: 30px;"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube" style="font-size: 30px;"></i></a>
+            </div>
+        </div>
+        <div class="text-center mt-3 text-light" style="padding-top: 50px;">
+            © 2025 TechMobile. Tất cả quyền được bảo lưu.
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const products = [
+            { name: "iPhone 14 Pro", price: "12.000.000 VND", image: "1.jpg" },
+            { name: "Samsung S23 Ultra", price: "16.000.000 VND", image: "2.jpg" },
+            { name: "OnePlus 11", price: "9.000.000 VND", image: "3.jpg" },
+            { name: "iPhone 16 Pro", price: "25.000.000 VND", image: "4.jpg" },
+            { name: "Xiaomi 13T Pro", price: "10.500.000 VND", image: "5.jpg" },
+            { name: "Google Pixel 8", price: "11.000.000 VND", image: "6.jpg" },
+            { name: "Realme GT 5", price: "8.900.000 VND", image: "7.jpg" },
+            { name: "Sony Xperia 1 V", price: "18.000.000 VND", image: "8.jpg" },
+            { name: "Nokia X30", price: "6.000.000 VND", image: "9.jpg" },
+            { name: "Vivo V27 Pro", price: "7.800.000 VND", image: "10.jpg" },
+            { name: "Oppo Reno 10", price: "9.200.000 VND", image: "11.jpg" },
+            { name: "Asus ROG Phone 7", price: "20.000.000 VND", image: "12.jpg" },
+            { name: "Motorola Edge 40", price: "7.500.000 VND", image: "13.jpg" },
+            { name: "Huawei P60 Pro", price: "22.000.000 VND", image: "14.jpg" },
+            { name: "iPhone SE 2022", price: "8.000.000 VND", image: "15.jpg" },
+            { name: "Samsung A73", price: "8.500.000 VND", image: "16.jpg" },
+            { name: "ZTE Nubia Z50", price: "10.000.000 VND", image: "17.jpg" },
+            { name: "Honor Magic 5", price: "13.000.000 VND", image: "18.jpg" },
+            { name: "Black Shark 5", price: "14.000.000 VND", image: "19.jpg" },
+            { name: "HTC U23 Pro", price: "9.700.000 VND", image: "20.jpg" }
+        ];
+
+        const knownBrands = ["iPhone", "Samsung", "Xiaomi", "Oppo", "Sony", "Realme", "Google"];
+        const container = document.getElementById('product-list');
+        const showMoreBtn = document.getElementById('showMoreBtn');
+        const hideMoreBtn = document.getElementById('hideMoreBtn');
+        const brandFilter = document.getElementById('brandFilter');
+
+        function renderProducts(filter = 'all', limit = 8) {
+            container.innerHTML = '';
+            let filtered = products.filter(p => {
+                const brand = p.name.split(" ")[0];
+                if (filter === 'all') return true;
+                if (filter === 'others') return !knownBrands.includes(brand);
+                return brand === filter;
+            });
+
+            filtered.forEach((p, index) => {
+                const show = (filter === 'all' && index >= limit) ? 'hidden-product' : '';
+                const brand = p.name.split(" ")[0];
+                const html = `
+              <div class="col-md-3 product-item ${show}" data-brand="${brand}">
+                <a href="chitietsanpham-Phạm Văn Quý.html?name=${encodeURIComponent(p.name)}" class="text-decoration-none">
+                  <div class="card h-100">
+                    <img src="images/${p.image}" class="card-img-top" alt="${p.name}">
+                    <div class="card-body">
+                      <h5 class="card-title">${p.name}</h5>
+                      <p class="card-text">Giá: ${p.price}</p>
+                    </div>
+                  </div>
+                </a>
+              </div>`;
+
+                container.insertAdjacentHTML('beforeend', html);
+            });
+
+            // Điều chỉnh hiển thị nút
+            if (filter === 'all' && filtered.length > limit) {
+                showMoreBtn.style.display = 'inline-block';
+                hideMoreBtn.style.display = 'none';
+            } else {
+                showMoreBtn.style.display = 'none';
+                hideMoreBtn.style.display = 'none';
+            }
+        }
+
+        // Khởi tạo lần đầu
+        renderProducts('all', 8);
+
+        // Dropdown lọc hãng
+        brandFilter.addEventListener('change', () => {
+            const selected = brandFilter.value;
+            renderProducts(selected, 8);
+        });
+
+        // Nút xem thêm
+        showMoreBtn.addEventListener('click', () => {
+            renderProducts('all', products.length);
+            showMoreBtn.style.display = 'none';
+            hideMoreBtn.style.display = 'inline-block';
+        });
+
+        // Nút ẩn bớt
+        hideMoreBtn.addEventListener('click', () => {
+            renderProducts('all', 8);
+        });
+
+        function ToiGioHang() {
+            window.location.href = 'GioHang-Phan Trần Hữu Duy.html';
+        }
+    </script>
+    
+</body>
+</html>
